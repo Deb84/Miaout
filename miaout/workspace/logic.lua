@@ -18,8 +18,8 @@ function WorkspaceLogic.new(log, config, manager)
 end
 
 function WorkspaceLogic:NewWorkspace()
-    local workspacesLen = #hl.get_workspaces()
-    self:SwitchToWorkspace(workspacesLen + 1)
+    local workspaces = hl.get_workspaces()
+    self:SwitchToWorkspace(workspaces[#workspaces].id + 1)
 end
 
 function WorkspaceLogic:SwitchToWorkspace(workspaceRef)
