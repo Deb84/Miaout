@@ -67,6 +67,9 @@ function WorkspaceManager:GetOrNewWorkspace(hlw)
 end
 
 function WorkspaceManager:RemoveWorkspace(workspaceId)
+    if not self.workspaces[workspaceId] then
+        return
+    end
     self.workspaces[workspaceId] = nil
     self.repo:RemoveState(workspaceId)
 end
