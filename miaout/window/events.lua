@@ -4,7 +4,7 @@ local Events = {}
 function Events.Subscribe(wm)
     hl.on("window.active", function(hlw) ---@param hlw HL.Window
         -- Hl trigger this event two time, first without an stable_id, second with id
-        if not hlw.stable_id then
+        if not hlw then
             return
         end
 
