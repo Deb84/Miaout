@@ -42,13 +42,13 @@ function Workspace:LoadState()
         return
     end
 
-    hl.workspace_rule({workspace = self.hlw.name, layout = state.layout})
+    hl.workspace_rule({workspace = tostring(self.hlw.id), layout = state.layout})
 
     self:Focus()
 end
 
 function Workspace:Focus()
-    local selector = self.hlw or self.id
+    local selector = self.id
 
     hl.dispatch(hl.dsp.focus({
         workspace = selector
